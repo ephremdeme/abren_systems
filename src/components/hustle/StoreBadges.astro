@@ -3,8 +3,8 @@
 // src/config/stores.ts) shows its badge faded, with "Coming soon", and is not a link.
 //
 // Order: Google Play first by default; /hustle-street.js marks iOS visitors
-// (html[data-platform="ios"]) so the App Store comes first for them. On phone widths the second
-// badge is smaller, but never under Apple's 40 px minimum.
+// (html[data-platform="ios"]) so the App Store comes first for them. Both badges' visible artwork
+// is the same height at every width (44 px; Apple's minimum is 40).
 import { storeUrl as hustleStreetUrl, type Store } from '../../config/stores';
 
 interface Props {
@@ -67,8 +67,9 @@ const badges: { store: Store; label: string; src: string; width: number; height:
     height: var(--bh);
   }
 
-  /* Google's PNG carries 41/168 of its badge height as clear space on every side. Size it so
-     the badge itself is as tall as Apple's, and let the clear space overlap the gap. */
+  /* Google's PNG (646 × 250) carries 41 px of clear space on every side around a 564 × 168 badge,
+     i.e. 41/168 of the badge height. Size it so the badge itself is as tall as Apple's, and let
+     the clear space overlap the gap. */
   .badge--google-play img {
     height: calc(var(--bh) * 250 / 168);
     margin: calc(var(--bh) * -41 / 168);
@@ -108,22 +109,6 @@ const badges: { store: Store; label: string; src: string; width: number; height:
       flex-direction: column;
       align-items: flex-start;
       gap: 16px;
-    }
-
-    .badge {
-      --bh: 40px;
-    }
-
-    .badge--google-play {
-      --bh: 50px;
-    }
-
-    :global([data-platform="ios"]) .badge--app-store {
-      --bh: 50px;
-    }
-
-    :global([data-platform="ios"]) .badge--google-play {
-      --bh: 40px;
     }
   }
 </style>
