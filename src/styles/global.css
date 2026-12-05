@@ -24,8 +24,10 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Smooth in-page jumps, but never on load: a page opened at #hustle-street must land on it at
+   once, not animate from the top. /hustle-street.js sets data-smooth after the load. */
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html[data-smooth] {
     scroll-behavior: smooth;
   }
 }

@@ -14,7 +14,8 @@ interface Props {
 }
 
 const { src, alt, width = 280, priority = false, class: extra } = Astro.props;
-const widths = [width, Math.min(width * 2, src.width)];
+// 1×, 2× and the source's own width (780 px in the kit) for 3× screens.
+const widths = [...new Set([width, Math.min(width * 2, src.width), src.width])];
 ---
 
 <div class:list={['phone', extra]}>

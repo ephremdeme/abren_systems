@@ -24,7 +24,7 @@ const badges: { store: Store; label: string; src: string; width: number; height:
 <div class:list={['badges', `badges--${tone}`, extra]}>
   {badges.map((b) => {
     const url = storeUrl(b.store);
-    const img = <img src={b.src} width={b.width} height={b.height} alt={url ? b.label : ''} decoding="async" />;
+    const img = <img src={b.src} width={b.width} height={b.height} alt={url ? b.label : `${b.label}, coming soon`} decoding="async" />;
     return url ? (
       <a class:list={['badge', `badge--${b.store}`]} href={url} rel="noopener">
         {img}
@@ -32,7 +32,7 @@ const badges: { store: Store; label: string; src: string; width: number; height:
     ) : (
       <span class:list={['badge', `badge--${b.store}`, 'is-soon']}>
         {img}
-        <span class="soon"><span class="sr-only">{b.label}: </span>Coming soon</span>
+        <span class="soon" aria-hidden="true">Coming soon</span>
       </span>
     );
   })}
