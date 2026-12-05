@@ -7,6 +7,8 @@ import appIcon from '../assets/hustle-street/app-icon.png';
 import frame1 from '../assets/hustle-street/frames/01-hero.webp';
 import frame2 from '../assets/hustle-street/frames/02-forecast.webp';
 import frame3 from '../assets/hustle-street/frames/03-rivals.webp';
+import owlbookIcon from '../assets/owlbook/icon.webp';
+import owlbookReport from '../assets/owlbook/report-home.webp';
 ---
 
 <section id="products" aria-label="Products">
@@ -52,6 +54,62 @@ import frame3 from '../assets/hustle-street/frames/03-rivals.webp';
     </figure>
 
     <p class="closing"><a href="https://gettiebook.com">Explore TieBook at gettiebook.com <span class="arrow" aria-hidden="true">→</span></a></p>
+  </article>
+
+  <article id="owlbook" class="ob" aria-labelledby="owlbook-title">
+    <div class="ob__copy">
+      <p class="kind">NIGHT LOGS AND MORNING REPORTS · WEB APP</p>
+      <div class="ob__title">
+        <Image src={owlbookIcon} alt="" widths={[56, 112]} sizes="56px" class="ob__icon" loading="lazy" />
+        <h3 id="owlbook-title"><a href="/owlbook">Owlbook</a></h3>
+      </div>
+      <p class="lead">The night log and morning report for night nannies: she records the night as it happens, and the family wakes to a calm summary with her name on&nbsp;it.</p>
+
+      <dl class="ledger ledger--compact ob__ledger">
+        <div class="ledger__row">
+          <dt class="ledger__label">ONE THUMB</dt>
+          <dd class="ledger__text">Feed, sleep, diaper, note. Saved on the phone first, even offline.</dd>
+        </div>
+        <div class="ledger__row">
+          <dt class="ledger__label">HER NAME</dt>
+          <dd class="ledger__text">Every report leads with the pro’s name. Owlbook stays in the footer.</dd>
+        </div>
+        <div class="ledger__row">
+          <dt class="ledger__label">FOR PARENTS</dt>
+          <dd class="ledger__text">Free. A private link, no app, nothing shared until they agree.</dd>
+        </div>
+        <div class="ledger__row">
+          <dt class="ledger__label">TO START</dt>
+          <dd class="ledger__text">Her first 14 nights are free, no card.</dd>
+        </div>
+      </dl>
+
+      <p class="ob__links">
+        <a href="/owlbook">See Owlbook <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="https://owlbook.app">Open Owlbook at owlbook.app <span class="arrow" aria-hidden="true">→</span></a>
+      </p>
+    </div>
+
+    <!-- The sample report, upright and flat beside the ledger: a picture, not a card. -->
+    <div class="ob__sample">
+      <figure>
+        <figcaption class="ob__cap">Sample · fictional family</figcaption>
+        <div class="ob__frame">
+          <Image
+            src={owlbookReport}
+            alt="Sample morning report on a phone: Grace Okafor, NCS, night report for Tue 17 Nov, 22:00 to 07:00. A calm night. Mia slept 6h 40m with four feeds; Leo slept 5h 52m and was up from 05:20."
+            widths={[440, 880]}
+            sizes="(min-width: 640px) 440px, 342px"
+            class="ob__shot"
+            loading="lazy"
+          />
+        </div>
+      </figure>
+      <ul class="ob__receipts">
+        <li>Seen by Sarah · 07:12</li>
+        <li>Sarah said thank you · 07:14</li>
+      </ul>
+    </div>
   </article>
 
   <article id="hustle-street" class="hs">
@@ -341,6 +399,175 @@ import frame3 from '../assets/hustle-street/frames/03-rivals.webp';
 
     .hs :global(.hs__frame--r) {
       transform: translate(18%, -46%) rotate(8deg);
+    }
+  }
+
+  /* Owlbook: a working tool, so a ruled ledger like TieBook's, with the sample report beside it
+     as a flat, upright picture. Not a card. */
+  .ob {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .ob__copy {
+    min-width: 0;
+  }
+
+  .ob__title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .ob h3 {
+    margin: 0;
+    font-size: clamp(36px, 3.4vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+
+  .ob h3 a {
+    color: inherit;
+  }
+
+  .ob h3 a:hover {
+    color: var(--abren-accent);
+  }
+
+  .ob :global(.ob__icon) {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    box-shadow: 0 0 0 1px var(--abren-rule);
+  }
+
+  .ob .lead {
+    margin-top: 20px;
+    max-width: 560px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--abren-ink);
+  }
+
+  .ob .ob__ledger {
+    margin-top: 28px;
+  }
+
+  .ob__links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 28px 0 0;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 500;
+  }
+
+  .ob__links a {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--abren-ink);
+  }
+
+  .ob__links a:hover {
+    border-color: var(--abren-accent);
+  }
+
+  .ob__sample {
+    width: 342px;
+    max-width: 100%;
+  }
+
+  .ob__cap,
+  .ob__receipts {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .ob__cap {
+    margin: 0 0 10px;
+    line-height: 1.4;
+    color: var(--abren-annotation);
+  }
+
+  .ob__frame {
+    aspect-ratio: 342 / 420;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #f3efe7;
+    box-shadow: 0 0 0 1px var(--abren-rule-figure);
+  }
+
+  .ob :global(.ob__shot) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .ob__receipts {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 0;
+    line-height: 1.6;
+    color: var(--abren-ink-2);
+  }
+
+  .ob__receipts li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ob__receipts li::before {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 1px;
+    background: var(--abren-ink);
+  }
+
+  @media (min-width: 640px) {
+    .ob :global(.ob__icon) {
+      width: 56px;
+      height: 56px;
+      border-radius: 13px;
+    }
+
+    .ob .lead {
+      font-size: 20px;
+    }
+
+    .ob__links {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+    }
+
+    .ob__sample {
+      width: 440px;
+    }
+
+    .ob__frame {
+      aspect-ratio: 440 / 560;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .ob {
+      grid-template-columns: minmax(0, 1fr) 440px;
+      column-gap: clamp(48px, 6.7vw, 96px);
+      align-items: start;
     }
   }
 </style>

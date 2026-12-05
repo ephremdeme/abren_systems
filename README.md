@@ -21,6 +21,9 @@ scripts from `'self'` only, and every page works without it.
 - `src/components/` — `Header`, `Hero`, `Product`, `Standards`, `Security`, `Company`, `Footer`.
 - `src/pages/index.astro` — the page: header, the five sections, footer.
 - `src/pages/404.astro` — not-found page, same header and footer.
+- `src/pages/owlbook.astro` — Owlbook's page. Its screens (`src/assets/owlbook/`) are Owlbook's own,
+  rendered from the Owlbook design canvas at 3× and cropped to the design's frames; the people in
+  them are fictional. It links out to owlbook.app; its store badges always show "Coming soon".
 - `public/_headers` — Cloudflare Pages response headers (CSP, HSTS, cache).
 - `public/robots.txt`, `.node-version` — crawl policy and the build's Node version.
 
