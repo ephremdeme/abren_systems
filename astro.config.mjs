@@ -1,9 +1,12 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://abrensystems.com',
+  // sitemap-index.xml + sitemap-0.xml: every page but the 404 (robots.txt points to the index).
+  integrations: [sitemap()],
   // 'file' emits hustle-street/privacy.html, which Cloudflare Pages serves at
   // /hustle-street/privacy with no trailing-slash redirect — store listings link there.
   build: { inlineStylesheets: 'always', format: 'file' }, // one small page: ship CSS inline, one request

@@ -7,6 +7,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import StoreBadges from '../components/hustle/StoreBadges.astro';
+import { publisher } from '../config/organization';
 
 import reportHero from '../assets/owlbook/report-hero.webp';
 import reportStep from '../assets/owlbook/report-step.webp';
@@ -17,6 +18,18 @@ import parentConsent from '../assets/owlbook/parent-consent.webp';
 
 const title = 'Owlbook: night logs and morning reports for night nannies · Abren Systems';
 const description = 'Owlbook lets night nannies log the night with one thumb and send the family a morning report in their own name. Free for parents, nothing to install.';
+
+// Tells search engines who publishes Owlbook. No price: none is published here.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Owlbook',
+  url: 'https://owlbook.app/',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description,
+  publisher,
+};
 
 const steps = [
   {
@@ -68,7 +81,10 @@ const standard = [
   ogImage="https://owlbook.app/og.jpg"
   ogImageAlt="Owlbook: night logs and morning reports for night nannies."
 >
-  <script is:inline slot="head" src="/hustle-street.js" defer></script>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline src="/hustle-street.js" defer></script>
+  </Fragment>
 
   <Header />
 
@@ -90,6 +106,8 @@ const standard = [
           <a class="ob-btn" href="https://owlbook.app">Open Owlbook <span aria-hidden="true">→</span></a>
           <a class="ob-ul" href="https://owlbook.app">owlbook.app</a>
         </div>
+        {/* Owlbook's trial length as of Dec 2026. If Owlbook changes it, change it here AND in the
+            Owlbook block's TO START row (src/components/Products.astro). */}
         <p class="ob-kind ob-hero__trial">HER FIRST 14 NIGHTS ARE FREE · NO CARD</p>
       </div>
 

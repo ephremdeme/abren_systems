@@ -8,14 +8,15 @@
 
 export const GOOGLE_PLAY = {
   url: 'https://play.google.com/store/apps/details?id=com.abrensystems.hustlestreet',
-  // The listing returned 404 on 16 Nov 2026 (not published yet).
-  live: false,
+  // Live: the listing ("Hustle Street: Board Game") answered 200 on 5 Dec 2026.
+  live: true,
 };
 
 export const APP_STORE = {
-  // e.g. 'https://apps.apple.com/app/hustle-street/id1234567890' — the founder adds this.
-  url: '',
-  live: false,
+  url: 'https://apps.apple.com/app/hustle-street/id6835446756',
+  // Set live on 5 Dec 2026, ahead of Apple's release: until the app is published, this link
+  // returns 404.
+  live: true,
 };
 
 export type Store = 'app-store' | 'google-play';
