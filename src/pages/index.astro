@@ -8,10 +8,29 @@ import Standards from '../components/Standards.astro';
 import Security from '../components/Security.astro';
 import Company from '../components/Company.astro';
 import Footer from '../components/Footer.astro';
+import { organization, ORG_ID } from '../config/organization';
+
+// The site and the company behind the products; the product pages name it as publisher.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://abrensystems.com/#website',
+      name: 'Abren Systems',
+      url: 'https://abrensystems.com/',
+      publisher: { '@id': ORG_ID },
+    },
+    organization,
+  ],
+};
 ---
 
 <Layout>
-  <script is:inline slot="head" src="/hustle-street.js" defer></script>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline src="/hustle-street.js" defer></script>
+  </Fragment>
   <Header />
   <main>
     <Hero />

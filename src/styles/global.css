@@ -197,6 +197,28 @@ h2 {
   }
 }
 
+/* Compact ledger — Owlbook's block and page: tighter rows, 16 px text, and a label column set
+   per ledger with --ledger-label. */
+
+.ledger--compact .ledger__row {
+  grid-template-columns: var(--ledger-label, 150px) minmax(0, 1fr);
+  column-gap: 32px;
+  padding: 18px 0;
+}
+
+.ledger--compact .ledger__text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--abren-ink-2);
+}
+
+@media (max-width: 639px) {
+  .ledger--compact .ledger__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+  }
+}
+
 /* Text for screen readers only. */
 
 .sr-only {

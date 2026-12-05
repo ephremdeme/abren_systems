@@ -9,6 +9,7 @@ import Header from '../components/Header.astro';
 import Phone from '../components/hustle/Phone.astro';
 import StoreBadges from '../components/hustle/StoreBadges.astro';
 import { storeUrl, appStoreId } from '../config/stores';
+import { publisher } from '../config/organization';
 
 import appIcon from '../assets/hustle-street/app-icon.png';
 import streetNight from '../assets/hustle-street/art/street-night.webp';
@@ -85,7 +86,9 @@ const jsonLd = {
   operatingSystem: 'iOS, Android',
   applicationCategory: 'GameApplication',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  publisher: { '@type': 'Organization', name: 'Abren Systems', url: new URL('/', Astro.site).href },
+  publisher,
+  // The store listings that are live (src/config/stores.ts).
+  downloadUrl: [storeUrl('app-store'), storeUrl('google-play')].filter((u): u is string => u !== null),
 };
 ---
 

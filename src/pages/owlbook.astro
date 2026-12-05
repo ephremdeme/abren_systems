@@ -1,0 +1,701 @@
+---
+// Owlbook's page on abrensystems.com: it introduces Owlbook and sends people to owlbook.app; it is
+// not a second Owlbook site. Copy, sizes and order follow the design canvas's "Abren · Owlbook on
+// abrensystems.com" boards (Dec 2026). The pictures are Owlbook's own screens, rendered from the
+// Owlbook canvas and cropped to the boards' frames; every person in them is fictional.
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import StoreBadges from '../components/hustle/StoreBadges.astro';
+import { publisher } from '../config/organization';
+
+import reportHero from '../assets/owlbook/report-hero.webp';
+import reportStep from '../assets/owlbook/report-step.webp';
+import night from '../assets/owlbook/night.webp';
+import draft from '../assets/owlbook/draft.webp';
+import seen from '../assets/owlbook/seen.webp';
+import parentConsent from '../assets/owlbook/parent-consent.webp';
+
+const title = 'Owlbook: night logs and morning reports for night nannies · Abren Systems';
+const description = 'Owlbook lets night nannies log the night with one thumb and send the family a morning report in their own name. Free for parents, nothing to install.';
+
+// Tells search engines who publishes Owlbook. No price: none is published here.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Owlbook',
+  url: 'https://owlbook.app/',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description,
+  publisher,
+};
+
+const steps = [
+  {
+    n: '01',
+    title: 'Log with one thumb',
+    text: 'Feed, sleep, diaper, note: one tap each, in the dark. Every entry is saved on the phone first, so a dropped signal loses nothing.',
+    src: night,
+    alt: "The night screen of a shift: a line for the night from 22:00 to 07:00, Mia and Leo's sleep so far, and four large buttons: Feed, Wake, Diaper and Note.",
+    sample: false,
+  },
+  {
+    n: '02',
+    title: 'End the shift',
+    text: 'She reads the draft report built from her log and changes anything before it goes. Nothing is sent until she sends it.',
+    src: draft,
+    alt: 'The morning report draft before it is sent: How was the night? set to Calm, the headline taken from the log, and Send now and Send at 07:00.',
+    sample: false,
+  },
+  {
+    n: '03',
+    title: 'The family wakes to her report',
+    text: 'A short morning report that leads with her name: sleep, feeds, diapers and a note in her words.',
+    src: reportStep,
+    alt: 'The morning report the family opens: Grace Okafor, NCS, at the top, A calm night, and the night drawn as sleep bars for Mia and Leo.',
+    sample: true,
+  },
+  {
+    n: '04',
+    title: 'Seen, and thanked',
+    text: 'She sees “Seen by Sarah · 07:12”, and the thanks when it comes.',
+    src: seen,
+    alt: 'Report sent: Sarah, Seen 07:12; Tom, Shared; and Sarah said thank you at 07:14.',
+    sample: false,
+  },
+];
+
+// The Abren Standard, as Owlbook meets it. The markers are the home page's: filled, outlined, accent, filled.
+const standard = [
+  { n: '01', name: 'TRACEABLE', marker: 'filled', text: 'Nothing is erased. An edit or a delete is a new entry that points at the original.' },
+  { n: '02', name: 'REVIEWABLE', marker: 'outlined', text: 'The pro reads and approves every report before it is sent.' },
+  { n: '03', name: 'VERIFIED', marker: 'accent', text: 'An entry is saved on the phone before the screen says it is.' },
+  { n: '04', name: 'MAINTAINED', marker: 'filled', text: 'The same person builds Owlbook and answers its support.' },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogImage="https://owlbook.app/og.jpg"
+  ogImageAlt="Owlbook: night logs and morning reports for night nannies."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline src="/hustle-street.js" defer></script>
+  </Fragment>
+
+  <Header />
+
+  <main class="ob-page">
+    <!-- 1. Hero -->
+    <section class="ob-hero" aria-labelledby="ob-title">
+      <div class="ob-hero__copy">
+        <p class="ob-kind">
+          <span>OWLBOOK</span>
+          <span aria-hidden="true">·</span>
+          <span>BY ABREN SYSTEMS</span>
+          <span aria-hidden="true">·</span>
+          <span>WEB APP</span>
+        </p>
+        <h1 id="ob-title">Owlbook</h1>
+        <p class="ob-hero__line">Night logs and morning reports for night nannies.</p>
+        <p class="ob-hero__sub">For night nannies, newborn care specialists and postpartum doulas who work overnight with newborns. She logs the night as it happens; the family wakes to a morning report with her name on&nbsp;it.</p>
+        <div class="ob-cta">
+          <a class="ob-btn" href="https://owlbook.app">Open Owlbook <span aria-hidden="true">→</span></a>
+          <a class="ob-ul" href="https://owlbook.app">owlbook.app</a>
+        </div>
+        {/* Owlbook's trial length as of Dec 2026. If Owlbook changes it, change it here AND in the
+            Owlbook block's TO START row (src/components/Products.astro). */}
+        <p class="ob-kind ob-hero__trial">HER FIRST 14 NIGHTS ARE FREE · NO CARD</p>
+      </div>
+
+      <figure class="ob-shot ob-shot--hero">
+        <figcaption class="ob-cap">Sample · fictional family</figcaption>
+        <div class="ob-shot__frame ob-shot__frame--light">
+          <Image
+            src={reportHero}
+            alt="Sample morning report on a phone: Grace Okafor, NCS, night report for Tue 17 Nov, 22:00 to 07:00. A calm night. Mia slept 6h 40m with four feeds; Leo slept 5h 52m and was up from 05:20. Labelled Sample."
+            widths={[480, 720, 960]}
+            sizes="(min-width: 560px) 480px, calc(100vw - 40px)"
+            class="ob-shot__img"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </figure>
+    </section>
+
+    <!-- 2. How a night works -->
+    <section aria-labelledby="ob-how">
+      <div class="ob-head">
+        <h2 id="ob-how">How a night works.</h2>
+        <p class="ob-intro">Four steps, from the first feed to the thank-you. The pictures are Owlbook’s own screens.</p>
+      </div>
+      <ol class="ob-steps">
+        {steps.map((s) => (
+          <li>
+            <p class="ob-steps__n">{s.n}</p>
+            <h3>{s.title}</h3>
+            <p class="ob-steps__text">{s.text}</p>
+            <figure class="ob-shot ob-shot--step">
+              {s.sample && <figcaption class="ob-cap">Sample · fictional family</figcaption>}
+              <div class:list={['ob-shot__frame', { 'ob-shot__frame--light': s.sample }]}>
+                <Image src={s.src} alt={s.alt} widths={[268, 536]} sizes="268px" class="ob-shot__img" loading="lazy" />
+              </div>
+            </figure>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- 3. For parents -->
+    <section class="ob-parents" aria-labelledby="ob-parents">
+      <div class="ob-parents__copy">
+        <div class="ob-head">
+          <h2 id="ob-parents">For parents.</h2>
+          <p class="ob-intro">The family reads the report free, from a link. Nothing is shared with them before they agree, and they can change their mind.</p>
+        </div>
+        <dl class="ledger ledger--compact ob-ledger" style="--ledger-label: 160px">
+          <div class="ledger__row">
+            <dt class="ledger__label">COST</dt>
+            <dd class="ledger__text">Free, always. The pro pays for Owlbook; parents never do.</dd>
+          </div>
+          <div class="ledger__row">
+            <dt class="ledger__label">TO OPEN</dt>
+            <dd class="ledger__text">A private link from the pro. No app to install, no account.</dd>
+          </div>
+          <div class="ledger__row">
+            <dt class="ledger__label">CONSENT</dt>
+            <dd class="ledger__text">They see nothing until they agree on their own link.</dd>
+          </div>
+          <div class="ledger__row">
+            <dt class="ledger__label">WITHDRAW</dt>
+            <dd class="ledger__text">Any time, from the same link.</dd>
+          </div>
+        </dl>
+        <p class="ob-more">
+          <a class="ob-ul" href="https://owlbook.app/parents">What parents see: owlbook.app/parents <span class="arrow" aria-hidden="true">→</span></a>
+        </p>
+      </div>
+
+      <figure class="ob-shot ob-shot--parent">
+        <figcaption class="ob-cap">Sample · fictional family</figcaption>
+        <div class="ob-shot__frame ob-shot__frame--light">
+          <Image
+            src={parentConsent}
+            alt="The page a parent opens from the private link: Grace Okafor, NCS invited you to her night reports, an example report, a privacy summary, and I agree."
+            widths={[340, 680]}
+            sizes="(min-width: 640px) 340px, 300px"
+            class="ob-shot__img"
+            loading="lazy"
+          />
+        </div>
+      </figure>
+    </section>
+
+    <!-- 4. How Owlbook meets the Abren Standard -->
+    <section aria-labelledby="ob-standard">
+      <div class="ob-standard__head">
+        <h2 id="ob-standard">How Owlbook meets the Abren Standard.</h2>
+        <p class="ob-stamp">ABREN STANDARD · EVIDENCE BEFORE ASSERTION</p>
+      </div>
+      <ol class="ob-standard">
+        {standard.map((s) => (
+          <li class={`ob-standard__item ob-standard__item--${s.marker}`}>
+            <p class="ob-steps__n">{s.n}</p>
+            <h3>{s.name}</h3>
+            <p class="ob-steps__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- 5. Privacy and support -->
+    <section class="ob-privacy" aria-labelledby="ob-privacy">
+      <h2 id="ob-privacy">Privacy and support.</h2>
+      <dl class="ledger ledger--compact ob-ledger" style="--ledger-label: 220px">
+        <div class="ledger__row">
+          <dt class="ledger__label">NOT MEDICAL SOFTWARE</dt>
+          <dd class="ledger__text">Owlbook times and records. It never suggests amounts, doses, feeding intervals or sleep rules.</dd>
+        </div>
+        <div class="ledger__row">
+          <dt class="ledger__label">PRIVACY</dt>
+          <dd class="ledger__text"><a class="ob-ul" href="https://owlbook.app/privacy">owlbook.app/privacy <span class="arrow" aria-hidden="true">→</span></a></dd>
+        </div>
+        <div class="ledger__row">
+          <dt class="ledger__label">TERMS</dt>
+          <dd class="ledger__text"><a class="ob-ul" href="https://owlbook.app/terms">owlbook.app/terms <span class="arrow" aria-hidden="true">→</span></a></dd>
+        </div>
+        <div class="ledger__row">
+          <dt class="ledger__label">SUPPORT</dt>
+          <dd class="ledger__text"><a class="ob-ul" href="https://owlbook.app/support">owlbook.app/support <span class="arrow" aria-hidden="true">→</span></a></dd>
+        </div>
+        <div class="ledger__row">
+          <dt class="ledger__label">SAMPLES</dt>
+          <dd class="ledger__text">Grace Okafor, NCS, Sarah and Tom Harrison and the twins Mia and Leo are fictional.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 6. Open Owlbook tonight -->
+    <section aria-labelledby="ob-open">
+      <div class="ob-open">
+        <div class="ob-head">
+          <h2 id="ob-open">Open Owlbook tonight.</h2>
+          <p class="ob-intro">The web app works now at owlbook.app, on any phone or computer. The store apps are on their way.</p>
+        </div>
+        <div class="ob-cta">
+          <a class="ob-btn" href="https://owlbook.app">Open Owlbook <span aria-hidden="true">→</span></a>
+          <a class="ob-ul" href="https://owlbook.app">owlbook.app</a>
+        </div>
+        <StoreBadges soon />
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell ob-footer">
+    <nav aria-label="Owlbook">
+      <a href="https://owlbook.app/support">Support</a>
+      <a href="https://owlbook.app/privacy">Privacy</a>
+      <a href="https://owlbook.app/terms">Terms</a>
+    </nav>
+    <a href="/">Owlbook is made by Abren Systems <span class="arrow" aria-hidden="true">→</span></a>
+  </footer>
+</Layout>
+
+<style>
+  /* Sections: 128 px apart at 1440, 76 px at 390. */
+  .ob-page section {
+    padding-top: clamp(76px, 8.9vw, 128px);
+  }
+
+  .ob-page h2 {
+    font-size: clamp(30px, 3.4vw, 44px);
+    letter-spacing: -.02em;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .ob-kind {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    line-height: 1.6;
+    color: var(--abren-annotation);
+  }
+
+  .ob-head {
+    display: grid;
+    gap: 14px;
+  }
+
+  .ob-intro {
+    margin: 0;
+    max-width: 640px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--abren-ink-2);
+    text-wrap: pretty;
+  }
+
+  /* A link with its rule under it, as in the products section. */
+  .ob-ul {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--abren-ink);
+  }
+
+  .ob-ul:hover {
+    border-color: var(--abren-accent);
+  }
+
+  .ob-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .ob-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    background: var(--abren-ink);
+    color: var(--abren-ground);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color 120ms ease;
+  }
+
+  .ob-btn:hover {
+    color: var(--abren-ground);
+    background: var(--abren-ink-2);
+  }
+
+  /* Pictures: Owlbook's screens, upright and flat, cropped to their frames. */
+  .ob-cap {
+    display: block;
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--abren-annotation);
+  }
+
+  .ob-shot {
+    max-width: 100%;
+  }
+
+  .ob-shot__frame {
+    overflow: hidden;
+    border-radius: 22px;
+    background: #0b0e16;
+    box-shadow: 0 0 0 1px var(--abren-rule-figure);
+  }
+
+  .ob-shot__frame--light {
+    background: #f3efe7;
+  }
+
+  .ob-shot :global(.ob-shot__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /* 1. Hero */
+  .ob-page .ob-hero {
+    padding-top: clamp(48px, 6.1vw, 88px);
+    display: grid;
+    gap: 44px;
+  }
+
+  .ob-hero__copy {
+    min-width: 0;
+  }
+
+  .ob-hero h1 {
+    margin: 28px 0 0;
+    font-size: clamp(56px, 6.67vw, 96px);
+    line-height: 1;
+  }
+
+  .ob-hero__line {
+    margin: 16px 0 0;
+    font-size: clamp(22px, 2.08vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+
+  .ob-hero__sub {
+    margin: 28px 0 0;
+    max-width: 560px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--abren-ink-2);
+    text-wrap: pretty;
+  }
+
+  .ob-hero .ob-cta {
+    margin-top: 36px;
+  }
+
+  .ob-hero__trial {
+    margin-top: 18px;
+  }
+
+  .ob-shot--hero {
+    width: 358px;
+  }
+
+  .ob-shot--hero .ob-shot__frame {
+    aspect-ratio: 358 / 450;
+    border-radius: 18px;
+  }
+
+  /* 2. How a night works: four across, then two, then one — never 3 + 1. */
+  .ob-steps,
+  .ob-standard {
+    list-style: none;
+    margin: 48px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px 40px;
+  }
+
+  .ob-steps li {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .ob-steps__n {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    line-height: 1.6;
+    color: var(--abren-annotation);
+  }
+
+  .ob-steps li > .ob-steps__n {
+    padding-top: 16px;
+    border-top: 1px solid var(--abren-rule-strong);
+  }
+
+  .ob-steps h3 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+
+  .ob-steps__text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--abren-ink-2);
+    text-wrap: pretty;
+  }
+
+  .ob-shot--step {
+    width: 220px;
+    margin-top: 10px;
+  }
+
+  .ob-shot--step .ob-shot__frame {
+    aspect-ratio: 220 / 400;
+  }
+
+  /* 3. For parents */
+  .ob-page .ob-parents {
+    display: grid;
+    gap: 40px;
+  }
+
+  .ob-parents__copy {
+    display: grid;
+    align-content: start;
+    gap: 32px;
+    min-width: 0;
+  }
+
+  .ob-ledger {
+    margin: 0;
+  }
+
+  .ob-more {
+    margin: 0;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 500;
+  }
+
+  .ob-shot--parent {
+    width: 300px;
+  }
+
+  .ob-shot--parent .ob-shot__frame {
+    aspect-ratio: 300 / 500;
+  }
+
+  /* 4. The Abren Standard: the home page's datum markers on the rule. */
+  .ob-standard__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .ob-stamp {
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--abren-accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    line-height: 1.5;
+    color: var(--abren-accent);
+    /* The card surface, not the page ground: accent on it is 4.7:1 (on the ground, 4.4:1). */
+    background: #fbfaf6;
+  }
+
+  .ob-standard {
+    gap: 32px 40px;
+  }
+
+  .ob-standard__item {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding-top: 36px;
+    border-top: 1px solid var(--abren-rule-strong);
+  }
+
+  .ob-standard__item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -4px;
+    width: 7px;
+    height: 7px;
+  }
+
+  .ob-standard__item--filled::before {
+    background: var(--abren-ink);
+  }
+
+  .ob-standard__item--outlined::before {
+    border: 1px solid var(--abren-ink);
+    background: var(--abren-ground);
+  }
+
+  .ob-standard__item--accent::before {
+    background: var(--abren-accent);
+  }
+
+  .ob-standard h3 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: .1em;
+    line-height: 1.3;
+  }
+
+  /* 5. Privacy and support */
+  .ob-page .ob-privacy {
+    display: grid;
+    gap: 32px;
+  }
+
+  /* 6. Open Owlbook tonight */
+  .ob-open {
+    display: grid;
+    gap: 28px;
+    padding: 28px 20px;
+    background: #fbfaf6;
+    box-shadow: 0 0 0 1px var(--abren-rule-strong);
+  }
+
+  /* Footer: the Hustle Street page's, for Owlbook. */
+  .ob-footer {
+    margin-top: clamp(72px, 6.67vw, 96px);
+    border-top: 1px solid var(--abren-rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    padding: 28px 0 40px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: .04em;
+    line-height: 1.6;
+  }
+
+  .ob-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+
+  .ob-footer a {
+    color: var(--abren-annotation);
+  }
+
+  .ob-footer a:hover {
+    color: var(--abren-ink);
+  }
+
+  @media (min-width: 640px) {
+    .ob-hero__sub {
+      font-size: 19px;
+    }
+
+    .ob-shot--hero {
+      width: 480px;
+    }
+
+    .ob-shot--hero .ob-shot__frame {
+      aspect-ratio: 480 / 600;
+    }
+
+    .ob-steps,
+    .ob-standard {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ob-shot--step {
+      width: 268px;
+    }
+
+    .ob-shot--step .ob-shot__frame {
+      aspect-ratio: 268 / 470;
+    }
+
+    .ob-shot--parent {
+      width: 340px;
+    }
+
+    .ob-shot--parent .ob-shot__frame {
+      aspect-ratio: 340 / 560;
+    }
+
+    .ob-standard__head {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    .ob-open {
+      padding: 48px 56px;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .ob-page .ob-hero {
+      grid-template-columns: minmax(0, 1fr) 480px;
+      column-gap: clamp(48px, 6.7vw, 96px);
+      align-items: center;
+    }
+
+    .ob-steps,
+    .ob-standard {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ob-page .ob-parents {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      column-gap: clamp(64px, 8.3vw, 120px);
+      align-items: start;
+    }
+
+    .ob-page .ob-privacy {
+      grid-template-columns: 360px minmax(0, 1fr);
+      column-gap: 80px;
+      align-items: start;
+    }
+  }
+</style>

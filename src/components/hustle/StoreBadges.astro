@@ -5,15 +5,19 @@
 // Order: Google Play first by default; /hustle-street.js marks iOS visitors
 // (html[data-platform="ios"]) so the App Store comes first for them. On phone widths the second
 // badge is smaller, but never under Apple's 40 px minimum.
-import { storeUrl, type Store } from '../../config/stores';
+import { storeUrl as hustleStreetUrl, type Store } from '../../config/stores';
 
 interface Props {
   /** Light text for "Coming soon" on dark backgrounds. */
   tone?: 'light' | 'dark';
+  /** A product with no store listing yet (Owlbook): both badges show "Coming soon", whatever
+      src/config/stores.ts says — those are Hustle Street's links. */
+  soon?: boolean;
   class?: string;
 }
 
-const { tone = 'dark', class: extra } = Astro.props;
+const { tone = 'dark', soon = false, class: extra } = Astro.props;
+const storeUrl = (store: Store) => (soon ? null : hustleStreetUrl(store));
 
 const badges: { store: Store; label: string; src: string; width: number; height: number }[] = [
   { store: 'google-play', label: 'Get it on Google Play', src: '/badges/google-play.png', width: 646, height: 250 },
