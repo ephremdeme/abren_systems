@@ -18,20 +18,20 @@ import rivalSam from '../assets/hustle-street/art/rival-sam.webp';
 import rivalRita from '../assets/hustle-street/art/rival-rita.webp';
 import rivalLeo from '../assets/hustle-street/art/rival-leo.webp';
 import darkBuyOffer from '../assets/hustle-street/dark/buy-offer.webp';
-import darkOvernight from '../assets/hustle-street/dark/overnight.webp';
+import darkFourPlayers from '../assets/hustle-street/dark/four-players.webp';
 import darkPlusHarbour from '../assets/hustle-street/dark/plus-harbour.webp';
 import buyOffer from '../assets/hustle-street/light/buy-offer.webp';
 import boughtBrilliant from '../assets/hustle-street/light/bought-brilliant.webp';
 import dealSealed from '../assets/hustle-street/light/deal-sealed.webp';
-import fourPlayers from '../assets/hustle-street/light/four-players.webp';
+import overnight from '../assets/hustle-street/light/overnight.webp';
 import results from '../assets/hustle-street/light/results.webp';
 import album from '../assets/hustle-street/light/album.webp';
 import f1 from '../assets/hustle-street/frames/01-hero.webp';
 import f2 from '../assets/hustle-street/frames/02-forecast.webp';
-import f3 from '../assets/hustle-street/frames/03-rivals.webp';
+import f3 from '../assets/hustle-street/frames/03-wins.webp';
 import f4 from '../assets/hustle-street/frames/04-one-phone.webp';
-import f5 from '../assets/hustle-street/frames/05-night.webp';
-import f6 from '../assets/hustle-street/frames/06-wins.webp';
+import f5 from '../assets/hustle-street/frames/05-rivals.webp';
+import f6 from '../assets/hustle-street/frames/06-night.webp';
 import f7 from '../assets/hustle-street/frames/07-album.webp';
 import f8 from '../assets/hustle-street/frames/08-plus.webp';
 
@@ -40,14 +40,14 @@ const description = 'Buy before the price rises, sell before it falls. A board g
 const pageUrl = new URL('/hustle-street', Astro.site).href;
 
 const frames = [
-  { src: f1, alt: 'Buy before it rises. The Bakery is for sale on the board.' },
-  { src: f2, alt: "See tomorrow's price move. The forecast shows which industry rises." },
-  { src: f3, alt: 'Outsmart your rivals. A deal on the table with an AI rival.' },
-  { src: f4, alt: '2–4 players. One phone. Four players around one board.' },
-  { src: f5, alt: 'Your street lights up at night. The street after dark.' },
-  { src: f6, alt: 'Every shop counts at the bell. The results of a game.' },
-  { src: f7, alt: '24 landmarks. Never bought. The Street Album.' },
-  { src: f8, alt: '3 new districts. One purchase. The Hustle Street Plus page.' },
+  { src: f1, alt: 'Buy before it rises. The Noodle bar is for sale for $20 on the board, with the street lit at night behind it.' },
+  { src: f2, alt: "See tomorrow's price move. Food rises 2 overnight, as forecast, and buying the Noodle bar first is graded Brilliant." },
+  { src: f3, alt: 'Every shop counts at the bell. The results of a game: you win by $17 over Sam.' },
+  { src: f4, alt: '2–4 players. One phone. You, Sam, Rita and Leo around a deal on one phone.' },
+  { src: f5, alt: 'Outsmart your rivals. A deal with Sam is sealed: Data and $5 for his Shoes.' },
+  { src: f6, alt: 'Your street lights up at night. The overnight screen in front of the lit street: Food rises 2 and your Noodle bar gains $10.' },
+  { src: f7, alt: '24 landmarks. Never bought. The Street Album, with landmarks earned by playing.' },
+  { src: f8, alt: '3 new districts. One purchase. The Hustle Street Plus page for Harbour, with Old Town and Neon Row.' },
 ];
 
 const rivals = [
@@ -136,7 +136,7 @@ const jsonLd = {
           width={300}
           priority
           class="hero-hs__phone"
-          alt="The Bakery is for sale for $20; the forecast says Food rises 2 tomorrow."
+          alt="The Noodle bar is for sale for $20. The forecast says Food rises 2 tomorrow."
         />
       </div>
     </section>
@@ -149,19 +149,19 @@ const jsonLd = {
           <p class="step-n">1</p>
           <h3>Read the market</h3>
           <p>The forecast shows tomorrow's price move, and it's always true. Here, Food rises&nbsp;2.</p>
-          <Phone src={buyOffer} width={260} alt="The Bakery is for sale; the forecast says Food rises 2 tomorrow." />
+          <Phone src={buyOffer} width={260} alt="The Noodle bar is for sale for $20. The forecast says Food rises 2 tomorrow." />
         </li>
         <li>
           <p class="step-n">2</p>
           <h3>Buy before it rises</h3>
-          <p>Buying pushes a price up; selling pushes it down. Buy the Bakery before Food&nbsp;rises.</p>
-          <Phone src={boughtBrilliant} width={260} alt="The Bakery is bought, and the move is graded Brilliant." />
+          <p>Buying pushes a price up; selling pushes it down. Buy the Noodle bar before Food&nbsp;rises.</p>
+          <Phone src={boughtBrilliant} width={260} alt="The Noodle is bought before Food rises, and the move is graded Brilliant." />
         </li>
         <li>
           <p class="step-n">3</p>
           <h3>Make deals</h3>
           <p>Trade shops and cash with your rivals.</p>
-          <Phone src={dealSealed} width={260} alt="A deal with Sam is sealed." />
+          <Phone src={dealSealed} width={260} alt="A deal with Sam is sealed: Data and $5 for his Shoes." />
         </li>
       </ol>
     </section>
@@ -182,7 +182,7 @@ const jsonLd = {
             ))}
           </ul>
           <p class="note">Sam, Rita and Leo are illustrated AI rivals, not real people.</p>
-          <Phone src={fourPlayers} width={260} alt="Four players around one board, with a deal on the table." />
+          <Phone src={darkFourPlayers} width={260} alt="Four players on one phone, with a deal on the table." />
         </div>
         <div class="way">
           <h3>Solo</h3>
@@ -214,7 +214,7 @@ const jsonLd = {
             </figure>
           </div>
         </div>
-        <Phone src={darkOvernight} width={260} class="night__phone" alt="The overnight screen: the day ends and the forecast lands." />
+        <Phone src={overnight} width={260} class="night__phone" alt="Overnight, Food rises 2 as forecast, and your Noodle bar gains $10." />
       </div>
     </section>
 
@@ -223,7 +223,7 @@ const jsonLd = {
       <h2 id="win">Win, and keep what you earn.</h2>
       <div class="pair">
         <figure>
-          <Phone src={results} width={260} alt="The results screen: every shop is counted at the bell." />
+          <Phone src={results} width={260} alt="You win by $17. The best move was buying the Noodle on Day 1." />
           <figcaption>Every shop counts at the bell.</figcaption>
         </figure>
         <figure>
@@ -260,7 +260,7 @@ const jsonLd = {
         <ul class="shots" tabindex="0" aria-label="Hustle Street screenshots, scroll sideways">
           {frames.map((f) => (
             <li>
-              <Image src={f.src} alt={f.alt} widths={[240, 480]} sizes="240px" loading="lazy" />
+              <Image src={f.src} alt={f.alt} widths={[240, 480, 720]} sizes="240px" loading="lazy" />
             </li>
           ))}
         </ul>
