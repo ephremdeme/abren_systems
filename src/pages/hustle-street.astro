@@ -125,7 +125,7 @@ const jsonLd = {
           <ul class="pills" aria-label="At a glance">
             <li>No ads</li>
             <li>Plays offline</li>
-            <li>Ages 9+</li>
+            <li>All ages</li>
           </ul>
         </div>
         <Phone
@@ -173,7 +173,7 @@ const jsonLd = {
           <ul class="rivals" aria-label="The AI rivals">
             {rivals.map((r) => (
               <li>
-                <Image src={r.src} alt={`${r.name}, an AI rival (illustration)`} widths={[72, 144]} sizes="72px" loading="lazy" />
+                <Image src={r.src} alt={`${r.name}, an AI rival (illustration)`} widths={[72, 144, 216]} sizes="72px" loading="lazy" />
                 <span>{r.name}</span>
               </li>
             ))}
@@ -426,6 +426,21 @@ const jsonLd = {
   :global(.hero-hs__phone) {
     --phone-w: 300px;
     justify-self: center;
+  }
+
+  /* Phones: the whole street as a strip along the hero's foot, at full width, fading up into the
+     dark ground, so the title sits on clean dark. */
+  @media (max-width: 767px) {
+    :global(.hero-hs__art) {
+      inset: auto 0 0 0;
+      height: auto;
+      object-fit: fill;
+    }
+
+    .hero-hs::after {
+      background:
+        linear-gradient(180deg, #1d1713 0, #1d1713 calc(100% - 51.4vw), rgba(29, 23, 19, 0) calc(100% - 34vw), rgba(29, 23, 19, 0) calc(100% - 7vw), var(--abren-ground) 100%);
+    }
   }
 
   @media (min-width: 900px) {

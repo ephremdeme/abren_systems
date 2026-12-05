@@ -33,4 +33,15 @@
     update();
     wrap.dataset.ready = '';
   }
+
+  // 3. A page opened at a #fragment ends on it, even if something above moved during load.
+  //    Smooth scrolling for later in-page links starts only after that (global.css, data-smooth).
+  const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  addEventListener('load', () => {
+    if (target) {
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      if (Math.abs(target.getBoundingClientRect().top - margin) > 2) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    requestAnimationFrame(() => { document.documentElement.dataset.smooth = ''; });
+  }, { once: true });
 })();
